@@ -81,25 +81,26 @@
     message : %String%, // 返回的信息 
     data : {
         list:[
-        
-       ]
-        {packageID:%Number%, //包裹ID
-        title:%String%, //包裹名
-        subTitle:%String%, //包裹小名
-        price:%Number%, //包裹真实价格
-        originalPrice:%Number%, //包裹原价
-        type:%Number%, //包裹类型 人数类型
-        activityType:%Number%, //包裹活动类型
-        packageImage:%String%, //包裹头图链接
-        desc:%String%, //包裹简介
-        list:[
             {
-                productID:%Number%, //商品ID
-                name:%String%, //商品名
-                state:%String%, //国家
-                thumbnail:%String%, //商品缩略图
-                weight:%String%, //商品份量
-                score:%Number% //商品评分
+                packageID:%Number%, //包裹ID
+                title:%String%, //包裹名
+                subTitle:%String%, //包裹小名
+                price:%Number%, //包裹真实价格
+                originalPrice:%Number%, //包裹原价
+                type:%Number%, //包裹类型 人数类型
+                activityType:%Number%, //包裹活动类型
+                packageImage:%String%, //包裹头图链接
+                desc:%String%, //包裹简介
+                list:[
+                    {
+                        productID:%Number%, //商品ID
+                        name:%String%, //商品名
+                        state:%String%, //国家
+                        thumbnail:%String%, //商品缩略图
+                        weight:%String%, //商品份量
+                        score:%Number% //商品评分
+                    }
+                ]
             }
         ]
     }
