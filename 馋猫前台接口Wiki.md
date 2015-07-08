@@ -37,14 +37,13 @@
 * 优惠券
  * [查看我的优惠券](#查看我的优惠券)
 
-### 注册
+### 获取商品详细信息
 
 传参：
 
 ````
 {
-    email:%email%, // type:String
-    password:%password% // type:String
+    productID:%Number%
 }
 ````
 
@@ -52,161 +51,15 @@
 
 ````
 {
-    status: %status%, // type:String **这里需要定制全局status规范**
-    message : %message%, // type:String 返回的信息 
-    data : {}
+    status: %String%, // **这里需要定制全局status规范**
+    message : %String%, // 返回的信息 
+    data : {
+        name:%String%, //商品名
+        state:%String%, //国家
+        thumbnail:%String%, //商品缩略图
+        weight:%String%, //商品份量
+        score:%Number% //商品评分
+    }
 }
 ````
 
-**注意： 用户注册后需要向用户邮箱发送激活链接**
-
-### 登陆
-
-传参：
-
-````
-{
-    email:%email%, // type:String
-    password:%password%, // type:String
-    isRecord:%isRecord% // type:Bool 是否纪录用户登录信息
-}
-````
-
-返回:
-
-````
-{
-    status: %status%, // type:String **这里需要定制全局status规范**
-    message : %message%, // type:String 返回的信息 
-    data : {}
-}
-````
-
-
-### 更改密码
-
-传参：
-
-````
-{
-    oldPassword:%oldPassword% // type:String
-    newPassword:%newPassword%
-}
-````
-
-返回:
-
-````
-{
-    status: %status%, // type:String 
-    message : %message%, // type:String 返回的信息 
-    data : {}
-}
-````
-
-
-### 获取用户常用地址
-**注意：这个接口需要在session中判断用户是否登陆**
-**GET**
-
-/getUserAddress
-
-传参
-
-````
-null
-````
-
-返回
-
-````
-{
-status : %status%,
-message : %message%,
-data : [{
-         province: 0,
-         city: 1,
-         address: 'EF, 258,Tongren Road',
-         name: 'kares',
-         mobile: '13764656860'
-         id : %addressID%, //地址ID
-         isDefault : %isDefault% //type : bool ,是否是默认地址
-    }]
-}
-````
-
-### 添加用户地址
-
-**POST**
-
-传参
-
-````
-{
-     name : %name%, //姓名
-     phone: %phone%, //手机
-     country : %country%, //国家
-     province : %province%,? //省份
-     city : %city%, //城市
-     addr : %addr%, //地址
-}
-````
-
-返回
-
-````
-{
-    status : %status%,
-    message : %message%,
-    addressID : %addressID%, //地址ID
-}
-````
-
-
-### 更改用户地址
-
-**POST**
-
-传参
-
-````
-{
-     addressID : %addressID%, //地址ID
-     name : %name%, //姓名
-     phone: %phone%, //手机
-     country : %country%, //国家
-     province : %province%,? //省份
-     city : %city%, //城市
-     addr : %addr%, //地址
-}
-````
-
-返回
-
-````
-{
-    status : %status%,
-    message : %message%
-}
-````
-
-### 删除用户地址
-
-**POST**
-
-传参
-
-````
-{
-    addressID : %addressID%
-}
-````
-
-返回
-
-````
-{
-    status : %status%,
-    message : %message%
-}
-````
