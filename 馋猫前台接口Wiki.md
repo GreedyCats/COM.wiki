@@ -65,6 +65,8 @@
 
 ### 获取当日包裹信息
 
+/package/getTodayPackage
+
 传参：
 
 ````
