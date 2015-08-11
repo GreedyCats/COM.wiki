@@ -64,6 +64,8 @@
 
 ### 获取当日包裹信息
 
+/package/getTodayPackage
+
 传参：
 
 ````
@@ -87,17 +89,20 @@
                 price:%Number%, //包裹真实价格
                 originalPrice:%Number%, //包裹原价
                 type:%Number%, //包裹类型 人数类型
+                typeName:%String%,//包裹类型描述
                 activityType:%Number%, //包裹活动类型
+                activityTypeName:%String%, //包裹活动类型描述
                 packageImage:%String%, //包裹头图链接
                 desc:%String%, //包裹简介
-                list:[
+                products:[
                     {
                         productID:%Number%, //商品ID
                         name:%String%, //商品名
                         state:%String%, //国家
                         thumbnail:%String%, //商品缩略图
                         weight:%String%, //商品份量
-                        score:%Number% //商品评分
+                        score:%Number%, //商品评分
+                        count:%Number% //商品数量
                     }
                 ]
             }
