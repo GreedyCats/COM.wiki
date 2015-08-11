@@ -4,7 +4,7 @@
 
 * 用户授权
  *  [注册](#注册)
- *  [登陆](#登陆)
+ *  [登陆](#登录)
 
 * 用户信息
  * [更改密码](#更改密码)
@@ -37,28 +37,27 @@
 * 优惠券
  * [查看我的优惠券](#查看我的优惠券)
 
-### 获取商品详细信息
+### 注册
+
+### 登录
 
 传参：
 
 ````
 {
-    productID:%Number%
+    phone: %Number%,
+    password: %String%
 }
 ````
 
-返回:
+返回：
 
 ````
 {
-    status: %String%, // **这里需要定制全局status规范**
-    message : %String%, // 返回的信息 
-    data : {
-        name:%String%, //商品名
-        state:%String%, //国家
-        thumbnail:%String%, //商品缩略图
-        weight:%String%, //商品份量
-        score:%Number% //商品评分
+    code: %Number%, //1 代表登录成功
+    message: %String%,
+    data:{
+        
     }
 }
 ````
@@ -106,3 +105,106 @@
     }
 }
 ````
+
+### 获取商品详细信息
+
+传参：
+
+````
+{
+    productID:%Number%
+}
+````
+
+返回:
+
+````
+{
+    status: %String%, // **这里需要定制全局status规范**
+    message : %String%, // 返回的信息 
+    data : {
+        name:%String%, //商品名
+        state:%String%, //国家
+        thumbnail:%String%, //商品缩略图
+        weight:%String%, //商品份量
+        score:%Number% //商品评分
+    }
+}
+````
+
+### 添加购物车
+
+传参：
+
+````
+{
+    type: %add%,
+    packageID: %String%
+}
+````
+
+返回:
+
+````
+{
+    code: %Number%,
+    message : %String%, // 返回的信息 
+    data : [{
+        packageID:%String%,
+        count:%Number%
+    }]
+}
+````
+
+### 删除购物车
+
+传参：
+
+````
+{
+    type: %remove%,
+    packageID: %String%
+}
+````
+
+返回:
+
+````
+{
+    code: %Number%,
+    message : %String%, // 返回的信息 
+    data : [{
+        packageID:%String%,
+        count:%Number%
+    }]
+}
+````
+
+### 更改购物车
+
+传参：
+
+````
+{
+    type: %modify%,
+    packageID: %String%,
+    count: %Number%
+}
+````
+
+返回:
+
+````
+{
+    code: %Number%,
+    message : %String%, // 返回的信息 
+    data : [{
+        packageID:%String%,
+        count:%Number%
+    }]
+}
+````
+
+### 获取购物车列表
+
+### 获取购物车总价格
